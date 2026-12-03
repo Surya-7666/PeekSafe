@@ -1,0 +1,68 @@
+{
+  "manifest_version": 3,
+  "name": "PeekSafe — Privacy Blur Shield",
+  "version": "1.0.0",
+  "description": "Instantly blur sensitive chats, names, previews, and media on WhatsApp, Telegram, Instagram, Gmail, and Outlook.",
+  "permissions": ["storage"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "src/popup/index.html",
+    "default_title": "PeekSafe",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.ts",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*/*"],
+      "js": ["src/content/content.iife.ts"],
+      "css": ["src/content/styles/base.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://web.whatsapp.com/*",
+        "https://web.telegram.org/*",
+        "https://www.instagram.com/*",
+        "https://mail.google.com/*",
+        "https://outlook.live.com/*",
+        "https://outlook.office.com/*",
+        "https://outlook.office365.com/*"
+      ],
+      "css": [
+        "src/content/styles/whatsapp.css",
+        "src/content/styles/telegram.css",
+        "src/content/styles/instagram.css",
+        "src/content/styles/gmail.css",
+        "src/content/styles/outlook.css"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "commands": {
+    "toggle-peeksafe": {
+      "suggested_key": {
+        "default": "Alt+X",
+        "mac": "Alt+X"
+      },
+      "description": "Toggle PeekSafe privacy shield on/off"
+    },
+    "toggle-panic": {
+      "suggested_key": {
+        "default": "Alt+Z",
+        "mac": "Alt+Z"
+      },
+      "description": "Toggle Panic Screen Curtain on/off"
+    }
+  }
+}

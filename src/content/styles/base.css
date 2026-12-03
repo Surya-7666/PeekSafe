@@ -1,0 +1,25 @@
+:root {
+  --ps-blur: 6px;
+}
+
+html.peeksafe-on.peeksafe-panic body {
+  filter: blur(14px) !important;
+  transition: filter 0.15s ease;
+}
+
+/* Keep Message Box Blurred Even While Focused & Typing Across All 5 Apps */
+html.peeksafe-on.ps-input footer [contenteditable="true"],
+html.peeksafe-on.ps-input footer [role="textbox"],
+html.peeksafe-on.ps-input [role="textbox"][aria-multiline="true"],
+html.peeksafe-on.ps-input [contenteditable="true"][aria-multiline="true"],
+html.peeksafe-on.ps-input [aria-label*="Message" i][contenteditable="true"],
+html.peeksafe-on.ps-input [aria-label*="Message" i][role="textbox"],
+html.peeksafe-on.ps-input [aria-placeholder*="Message" i],
+html.peeksafe-on.ps-input [placeholder*="Message" i],
+html.peeksafe-on.ps-input .input-message-input[contenteditable="true"],
+html.peeksafe-on.ps-input #editable-message-text,
+html.peeksafe-on.ps-input div[contenteditable="true"]:focus,
+html.peeksafe-on.ps-input [role="textbox"]:focus {
+  filter: blur(var(--ps-blur)) !important;
+  transition: filter 0.15s ease;
+}

@@ -1,0 +1,68 @@
+/* 1. Left Sidebar Chat List: Contact & Group Names */
+html.peeksafe-on.ps-names #pane-side [role="listitem"] span[title],
+html.peeksafe-on.ps-names #pane-side [role="row"] span[title] {
+  filter: blur(var(--ps-blur));
+  transition: filter 0.15s ease;
+}
+
+/* 2. Left Sidebar Chat List: Last Message Previews */
+html.peeksafe-on.ps-previews #pane-side [role="listitem"] span[dir="ltr"]:not([title]),
+html.peeksafe-on.ps-previews #pane-side [role="row"] span[dir="ltr"]:not([title]),
+html.peeksafe-on.ps-previews #pane-side [role="listitem"] span[dir="auto"]:not([title]),
+html.peeksafe-on.ps-previews #pane-side [role="row"] span[dir="auto"]:not([title]) {
+  filter: blur(var(--ps-blur));
+  transition: filter 0.15s ease;
+}
+
+/* Reveal Sidebar Row on Hover */
+html.peeksafe-on #pane-side [role="listitem"]:hover span[title],
+html.peeksafe-on #pane-side [role="listitem"]:hover span[dir="ltr"],
+html.peeksafe-on #pane-side [role="listitem"]:hover span[dir="auto"],
+html.peeksafe-on #pane-side [role="row"]:hover span[title],
+html.peeksafe-on #pane-side [role="row"]:hover span[dir="ltr"],
+html.peeksafe-on #pane-side [role="row"]:hover span[dir="auto"] {
+  filter: none !important;
+}
+
+/* 3. Active Chat Header (Contact Name & Online/Typing Status) */
+html.peeksafe-on.ps-names #main header span[title],
+html.peeksafe-on.ps-names #main header span[dir="auto"] {
+  filter: blur(var(--ps-blur));
+  transition: filter 0.15s ease;
+}
+
+html.peeksafe-on #main header:hover span[title],
+html.peeksafe-on #main header:hover span[dir="auto"] {
+  filter: none !important;
+}
+
+/* 4. Active Chat Message Bubbles */
+html.peeksafe-on.ps-messages #main [role="row"] .selectable-text,
+html.peeksafe-on.ps-messages #main [data-pre-plain-text] {
+  filter: blur(var(--ps-blur));
+  transition: filter 0.15s ease;
+}
+
+html.peeksafe-on #main [role="row"]:hover .selectable-text,
+html.peeksafe-on #main [role="row"]:hover [data-pre-plain-text] {
+  filter: none !important;
+}
+
+/* 5. Profile Avatars, Photos, Videos & Stickers */
+html.peeksafe-on.ps-media #pane-side img,
+html.peeksafe-on.ps-media #main header img,
+html.peeksafe-on.ps-media #main [role="row"] img,
+html.peeksafe-on.ps-media #main [role="row"] video,
+html.peeksafe-on.ps-media #main [role="row"] canvas {
+  filter: blur(calc(var(--ps-blur) + 2px));
+  transition: filter 0.15s ease;
+}
+
+html.peeksafe-on #pane-side [role="listitem"]:hover img,
+html.peeksafe-on #pane-side [role="row"]:hover img,
+html.peeksafe-on #main header:hover img,
+html.peeksafe-on #main [role="row"]:hover img,
+html.peeksafe-on #main [role="row"]:hover video,
+html.peeksafe-on #main [role="row"]:hover canvas {
+  filter: none !important;
+}

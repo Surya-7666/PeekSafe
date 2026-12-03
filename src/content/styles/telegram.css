@@ -1,0 +1,44 @@
+/* 1. Chat List & Top Header Contact/Channel Names */
+html.peeksafe-on.ps-names .chatlist-chat .peer-title,
+html.peeksafe-on.ps-names .ListItem .title,
+html.peeksafe-on.ps-names .TopBar .peer-title,
+html.peeksafe-on.ps-names .chat-info .peer-title {
+  filter: blur(var(--ps-blur));
+  transition: filter 0.15s ease;
+}
+
+/* 2. Chat List Last Message Previews */
+html.peeksafe-on.ps-previews .chatlist-chat .dialog-subtitle,
+html.peeksafe-on.ps-previews .ListItem .last-message {
+  filter: blur(var(--ps-blur));
+  transition: filter 0.15s ease;
+}
+
+/* 3. Active Chat Message Bubbles */
+html.peeksafe-on.ps-messages .bubbles-group .message,
+html.peeksafe-on.ps-messages .Message .text-content {
+  filter: blur(var(--ps-blur));
+  transition: filter 0.15s ease;
+}
+
+/* 4. Avatars, Photos & Media */
+html.peeksafe-on.ps-media .chatlist-chat .avatar,
+html.peeksafe-on.ps-media .ListItem .Avatar,
+html.peeksafe-on.ps-media .TopBar .Avatar,
+html.peeksafe-on.ps-media .bubbles-group img,
+html.peeksafe-on.ps-media .bubbles-group video,
+html.peeksafe-on.ps-media .Message img,
+html.peeksafe-on.ps-media .Message video {
+  filter: blur(calc(var(--ps-blur) + 2px));
+  transition: filter 0.15s ease;
+}
+
+/* Reveal on Hover */
+html.peeksafe-on .chatlist-chat:hover *,
+html.peeksafe-on .ListItem:hover *,
+html.peeksafe-on .TopBar:hover *,
+html.peeksafe-on .chat-info:hover *,
+html.peeksafe-on .bubbles-group:hover *,
+html.peeksafe-on .Message:hover * {
+  filter: none !important;
+}

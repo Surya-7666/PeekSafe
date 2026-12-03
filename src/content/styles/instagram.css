@@ -1,0 +1,43 @@
+/* 1. DM Inbox List (Left Sidebar): Contact Names, Notes & Last Message Previews */
+html.peeksafe-on.ps-names [role="button"][tabindex="0"] span,
+html.peeksafe-on.ps-names [role="button"][tabindex="0"] div[dir="auto"],
+html.peeksafe-on.ps-previews [role="button"][tabindex="0"] span,
+html.peeksafe-on.ps-previews [role="button"][tabindex="0"] div[dir="auto"] {
+  filter: blur(var(--ps-blur));
+  transition: filter 0.15s ease;
+}
+
+/* 2. Active DM Conversation Header (Top Bar Name & Username) */
+html.peeksafe-on.ps-names a[role="link"] span,
+html.peeksafe-on.ps-names a[role="link"] div[dir="auto"] {
+  filter: blur(var(--ps-blur));
+  transition: filter 0.15s ease;
+}
+
+/* 3. Active DM Chat Bubbles (Messages, Replies & Shared Reel Text) */
+html.peeksafe-on.ps-messages div[dir="auto"]:not([role="button"]),
+html.peeksafe-on.ps-messages [role="row"] div[dir="auto"],
+html.peeksafe-on.ps-messages [role="presentation"] div[dir="auto"] {
+  filter: blur(var(--ps-blur));
+  transition: filter 0.15s ease;
+}
+
+/* 4. DM Profile Avatars, Notes & Shared Photos/Videos/Reels */
+html.peeksafe-on.ps-media [role="button"][tabindex="0"] img,
+html.peeksafe-on.ps-media a[role="link"] img,
+html.peeksafe-on.ps-media [role="row"] img,
+html.peeksafe-on.ps-media [role="row"] video,
+html.peeksafe-on.ps-media [role="presentation"] img,
+html.peeksafe-on.ps-media [role="presentation"] video {
+  filter: blur(calc(var(--ps-blur) + 2px));
+  transition: filter 0.15s ease;
+}
+
+/* Reveal DM Thread, Header, or Message Bubble on Hover */
+html.peeksafe-on [role="button"][tabindex="0"]:hover *,
+html.peeksafe-on a[role="link"]:hover *,
+html.peeksafe-on [role="row"]:hover *,
+html.peeksafe-on [role="presentation"]:hover *,
+html.peeksafe-on div[dir="auto"]:hover {
+  filter: none !important;
+}

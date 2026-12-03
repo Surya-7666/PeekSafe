@@ -1,0 +1,60 @@
+/* 1. Inbox Rows: Sender Names */
+html.peeksafe-on.ps-names tr.zA .yW span[email],
+html.peeksafe-on.ps-names tr.zA .yW span[name],
+html.peeksafe-on.ps-names tr.zA .zF,
+html.peeksafe-on.ps-names tr.zA .yP {
+  filter: blur(var(--ps-blur));
+  transition: filter 0.15s ease;
+}
+
+/* 2. Inbox Rows: Subject Lines & Email Snippets */
+html.peeksafe-on.ps-previews tr.zA .bog,
+html.peeksafe-on.ps-previews tr.zA .y2 {
+  filter: blur(var(--ps-blur));
+  transition: filter 0.15s ease;
+}
+
+/* Reveal Inbox Row on Hover */
+html.peeksafe-on tr.zA:hover .yW span,
+html.peeksafe-on tr.zA:hover .zF,
+html.peeksafe-on tr.zA:hover .yP,
+html.peeksafe-on tr.zA:hover .bog,
+html.peeksafe-on tr.zA:hover .y2 {
+  filter: none !important;
+}
+
+/* 3. Open Email Thread: Subject Header & Sender Details */
+html.peeksafe-on.ps-names h2.hP,
+html.peeksafe-on.ps-names .gD,
+html.peeksafe-on.ps-names .go {
+  filter: blur(var(--ps-blur));
+  transition: filter 0.15s ease;
+}
+
+html.peeksafe-on h2.hP:hover,
+html.peeksafe-on .gD:hover,
+html.peeksafe-on .go:hover {
+  filter: none !important;
+}
+
+/* 4. Open Email Thread: Message Body */
+html.peeksafe-on.ps-messages .a3s {
+  filter: blur(var(--ps-blur));
+  transition: filter 0.15s ease;
+}
+
+html.peeksafe-on .a3s:hover {
+  filter: none !important;
+}
+
+/* 5. Sender Avatars & Attachment Thumbnails */
+html.peeksafe-on.ps-media img.ajn,
+html.peeksafe-on.ps-media .aZo img {
+  filter: blur(calc(var(--ps-blur) + 2px));
+  transition: filter 0.15s ease;
+}
+
+html.peeksafe-on img.ajn:hover,
+html.peeksafe-on .aZo:hover img {
+  filter: none !important;
+}

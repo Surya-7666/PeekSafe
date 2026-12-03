@@ -1,0 +1,57 @@
+/* 1. Inbox Message List: Sender Names */
+html.peeksafe-on.ps-names [role="listbox"] [role="option"] span[title],
+html.peeksafe-on.ps-names [data-convid] span[title] {
+  filter: blur(var(--ps-blur));
+  transition: filter 0.15s ease;
+}
+
+/* 2. Inbox Message List: Subject Lines & Previews */
+html.peeksafe-on.ps-previews [role="listbox"] [role="option"] span:not([title]),
+html.peeksafe-on.ps-previews [data-convid] span:not([title]) {
+  filter: blur(var(--ps-blur));
+  transition: filter 0.15s ease;
+}
+
+/* Reveal Inbox Row on Hover */
+html.peeksafe-on [role="listbox"] [role="option"]:hover span,
+html.peeksafe-on [data-convid]:hover span {
+  filter: none !important;
+}
+
+/* 3. Reading Pane: Subject Heading & Sender Details */
+html.peeksafe-on.ps-names [role="main"] [role="heading"],
+html.peeksafe-on.ps-names [aria-label="Message header"] span {
+  filter: blur(var(--ps-blur));
+  transition: filter 0.15s ease;
+}
+
+html.peeksafe-on [role="main"] [role="heading"]:hover,
+html.peeksafe-on [aria-label="Message header"]:hover span {
+  filter: none !important;
+}
+
+/* 4. Reading Pane: Email Body */
+html.peeksafe-on.ps-messages [aria-label="Message body"],
+html.peeksafe-on.ps-messages [role="document"] {
+  filter: blur(var(--ps-blur));
+  transition: filter 0.15s ease;
+}
+
+html.peeksafe-on [aria-label="Message body"]:hover,
+html.peeksafe-on [role="document"]:hover {
+  filter: none !important;
+}
+
+/* 5. Sender Avatars */
+html.peeksafe-on.ps-media [role="listbox"] img,
+html.peeksafe-on.ps-media [data-convid] img,
+html.peeksafe-on.ps-media [aria-label="Message header"] img {
+  filter: blur(calc(var(--ps-blur) + 2px));
+  transition: filter 0.15s ease;
+}
+
+html.peeksafe-on [role="listbox"] [role="option"]:hover img,
+html.peeksafe-on [data-convid]:hover img,
+html.peeksafe-on [aria-label="Message header"]:hover img {
+  filter: none !important;
+}
